@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liketre - Gestor de Proyectos</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📋</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-home" class="icon-btn" title="Inicio">
+        <span class="logo">📋</span>
+        <span class="app-name">Liketre</span>
+      </button>
+      <nav id="breadcrumb" class="breadcrumb"></nav>
+    </div>
+    <div class="topbar-right">
+      <span id="sync-status" class="sync-status" title="Estado de sincronización">Local</span>
+      <button id="btn-export" class="btn btn-ghost" title="Exportar tableros a JSON">⬇ Exportar</button>
+      <button id="btn-import" class="btn btn-ghost" title="Importar tableros desde JSON">⬆ Importar</button>
+      <input type="file" id="file-import" accept="application/json" hidden />
+      <button id="btn-auth" class="btn btn-primary" hidden>Iniciar sesión</button>
+      <div id="user-info" class="user-info" hidden>
+        <img id="user-avatar" alt="" />
+        <span id="user-name"></span>
+        <button id="btn-logout" class="btn btn-ghost">Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <!-- Modal genérico -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-content">
+      <button class="modal-close" data-close="true" aria-label="Cerrar">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Firebase config opcional -->
+  <script src="js/firebase-config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
